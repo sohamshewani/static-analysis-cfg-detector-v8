@@ -1,0 +1,9 @@
+int main() {
+    char *argv[] = {"static-analysis-cfg-detector", "-h"};
+    int argc = 2;
+
+    // Run the main function with the mock arguments
+    int ret = main(argc, argv);
+
+    return ret;
+}

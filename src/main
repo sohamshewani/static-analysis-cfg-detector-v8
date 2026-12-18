@@ -1,0 +1,27 @@
+int main(int argc, char *argv[]) {
+    // Main entry point for the static-analysis-cfg-detector
+    if (argc < 2) {
+        printf("Usage: %s <file>", argv[0]);
+        return 1;
+    }
+
+    // Parse the command line arguments
+    char *filename = argv[1];
+
+    // Parse the configuration file
+    struct cfg_config *config = parse_config_file(filename);
+
+    if (!config) {
+        fprintf(stderr, "Error parsing configuration file: %s\n", filename);
+        return 1;
+    }
+
+    // Perform static analysis and configuration detection
+    perform_static_analysis(config);
+    detect_cfg(config);
+
+    // Clean up
+    free_cfg_config(config);
+
+    return 0;
+}
